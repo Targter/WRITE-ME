@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #auto-typer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 999999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    #auto-typer-panel {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 90vh;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    #auto-typer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    #auto-typer-title {
+      margin: 0;
+      font-size: 20px;
+      color: #333;
+    }
+    
+    #auto-typer-close {
+      background: #f44336;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    
+    #auto-typer-close:hover {
+      background: #da190b;
+    }
+    
+    #auto-typer-textarea {
+      width: 100%;
+      min-height: 300px;
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      resize: vertical;
+      box-sizing: border-box;
+      margin-bottom: 15px;
+    }
+    
+    #auto-typer-textarea:focus {
+      outline: none;
+      border-color: #4CAF50;
+    }
+    
+    #auto-typer-buttons {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .auto-typer-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    
+    #auto-typer-save {
+      background-color: #4CAF50;
+      color: white;
+    }
+    
+    #auto-typer-save:hover {
+      background-color: #45a049;
+    }
+    
+    #auto-typer-stop {
+      background-color: #f44336;
+      color: white;
+    }
+    
+    #auto-typer-stop:hover {
+      background-color: #da190b;
+    }
+    
+    #auto-typer-info {
+      margin-top: 15px;
+      padding: 10px;
+      background-color: #f5f5f5;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #666;
+    }
+    
+    .auto-typer-shortcut {
+      background-color: #e0e0e0;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: monospace;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div id="auto-typer-overlay">
+    <div id="auto-typer-panel">
+      <div id="auto-typer-header">
+        <h1 id="auto-typer-title">Human-Like Auto Typer</h1>
+        <button id="auto-typer-close">✕ Close</button>
+      </div>
+      <textarea id="auto-typer-textarea" placeholder="Paste your text or code here... It will be typed exactly as provided, with no modifications."></textarea>
+      <div id="auto-typer-buttons">
+        <button id="auto-typer-save" class="auto-typer-btn">Save Text</button>
+        <button id="auto-typer-stop" class="auto-typer-btn">Stop Typing</button>
+      </div>
+      <div id="auto-typer-info">
+        <strong>Shortcuts:</strong><br>
+        Toggle Typing: <span class="auto-typer-shortcut">Ctrl+Shift+Q</span> (Mac: <span class="auto-typer-shortcut">Cmd+Shift+Q</span>)<br>
+        Show This Panel: <span class="auto-typer-shortcut">Alt+Shift+Q</span><br>
+        <small>Press once to start, press again to stop</small>
+      </div>
+    </div>
+  </div>
+  <script src="overlay.js"></script>
+</body>
+</html>
+
